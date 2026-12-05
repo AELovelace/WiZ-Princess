@@ -1,0 +1,25 @@
+{
+  "_note": "GROUND TRUTH: real WiZ app -> real bulb POST /pairing, captured on-air by wiz_sniffer (ESP32 ch.1 promiscuous) 2026-12-03. KNOWN plaintext so we can validate the crypto.",
+  "_plaintext": {
+    "ssid": "test",
+    "password": "example_wifi_password",
+    "password_first_half": "example_wi",
+    "password_second_half": "fi_password",
+    "len": 21,
+    "split_index": 10
+  },
+  "_bulb": {"mac": "9877d5aabbcc", "model": "ESP25_SHRGB_01", "fw": "1.38.0"},
+  "_observations": [
+    "pwd field == password second half 'fi_password' (chars 11-21) -> CONFIRMS pwd=password[len//2:] with known plaintext",
+    "enc_ssid = 16 bytes (whole ssid 'test' encrypted); enc_pwd = 16 bytes (first half 'example_wi' encrypted)",
+    "app sent POST /pairing FIVE times (retry loop) on one socket (phone:39536 -> bulb:80), Content-Length 196",
+    "app then polled GET /device; bulb status climbed 1 -> 5, reported ip 192.168.1.50 (joined router), curr_version 3 max_version 5",
+    "user reported the app pair 'bugged' even so -> failure is AFTER the join, consistent with cloud/firmware registration",
+    "WARNING: capture dropped ~5000 frames (queue full); the bulb's HTTP RESPONSE to POST /pairing was likely lost. Re-capture with the MAC-filtered build."
+  ],
+  "pairing_body": {"enc_ssid":"k+gD/+ZyCpczstvtCSL3mA==","enc_pwd":"h6JXr9pcQkayGFWtwPyhBw==","pwd":"fi_password","offsets":[22,36],"iv":"pHrU7SgywwW1qEynwB6mzQ==","hid":20000002,"env":"pro","reg":"eu","ts":1796257860},
+  "device_responses": [
+    {"mac":"9877d5aabbcc","name":"ESP25_SHRGB_01","fw":"1.38.0","status":1},
+    {"mac":"9877d5aabbcc","name":"ESP25_SHRGB_01","fw":"1.38.0","status":5,"ip":"192.168.1.50","curr_version":3,"max_version":5}
+  ]
+}

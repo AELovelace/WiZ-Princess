@@ -1,0 +1,16 @@
+# --- secrets & local state: NEVER commit ---
+*.local.*
+local/
+secrets/
+
+# captures / runtime (raw evidence stays on the author's machines only)
+*.pcap
+*.log
+wiz_capture_*.pcap
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
